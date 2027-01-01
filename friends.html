@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Friendship Universe 🎀</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --pink:#e9a8bb;
+ --dark:#704c60;
+ --cream:#fff9f4;
+ --light:#fff0f5;
+ --border:#efd4df;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;background:var(--cream);color:var(--dark);
+ font-family:'DM Sans',sans-serif;overflow-x:hidden;
+}
+body:before{
+ content:"";position:fixed;inset:0;pointer-events:none;
+ background-image:radial-gradient(#e7b8c7 .8px,transparent .8px);
+ background-size:22px 22px;opacity:.25;z-index:-1;
+}
+button{font:inherit;cursor:pointer}
+.page{
+ min-height:100vh;padding:55px 18px 80px;
+ display:none;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;
+ animation:appear .6s ease;
+}
+.page.active{display:flex}
+@keyframes appear{
+ from{opacity:0;transform:translateY(13px)}
+ to{opacity:1;transform:translateY(0)}
+}
+.eyebrow{
+ text-transform:uppercase;letter-spacing:4px;
+ font-size:10px;color:#b77c91;margin-bottom:17px;
+}
+h1,h2{font-family:'Playfair Display',serif;font-weight:500}
+h1{font-size:clamp(43px,9vw,76px);line-height:1.12;margin:8px 0}
+h2{font-size:clamp(30px,6vw,46px);margin:8px 0 15px}
+p{line-height:1.9;font-size:14px}
+.script{font-family:'Caveat',cursive;color:#b77c91}
+.hero-text{max-width:490px;margin:20px auto 30px}
+.btn{
+ border:1px solid #dca3b5;background:#eab6c7;color:#633e51;
+ padding:14px 25px;border-radius:40px;transition:.3s;
+ box-shadow:0 7px 20px #dba6b72c;margin:5px;
+}
+.btn:hover{transform:translateY(-3px);background:#e5a4ba}
+.secondary{background:transparent}
+.card{
+ background:#fffdfb;border:1px solid var(--border);
+ border-radius:22px;padding:27px;
+ box-shadow:0 12px 35px #9d657416;
+}
+.wrap{width:min(100%,700px);margin:auto}
+.bow{font-size:43px;margin-bottom:10px}
+.envelopes{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+ gap:14px;width:min(100%,720px);margin:30px auto;
+}
+.env{
+ background:linear-gradient(145deg,#fff,#fff0f5);
+ border:1px solid var(--border);border-radius:18px;
+ padding:24px 8px;transition:.3s;color:var(--dark);
+ box-shadow:0 9px 20px #b57e8d16;
+}
+.env:hover{transform:translateY(-7px) rotate(-1deg)}
+.env .icon{font-size:35px;display:block;margin-bottom:14px}
+.env strong{font-family:'Playfair Display',serif;font-size:19px}
+.env small{display:block;margin-top:8px;color:#b17a90;font-size:10px}
+.letter{
+ text-align:left;padding:clamp(23px,5vw,45px);
+ background:linear-gradient(145deg,#fffdfb,#fff6f8);
+ border:1px solid var(--border);border-radius:6px;
+ box-shadow:0 10px 35px #a878801c;position:relative;
+}
+.letter:before{
+ content:"";position:absolute;inset:9px;
+ border:1px solid #f0dfe4;pointer-events:none;
+}
+.letter h2{text-align:center;font-size:33px}
+.letter p{font-size:14px;line-height:2;color:#745666}
+.letter .sign{
+ font-family:'Caveat',cursive;font-size:26px;
+ color:#bd8198;text-align:right;margin-top:20px;
+}
+.divider{color:#d79eb1;letter-spacing:8px;margin:20px}
+.wish-grid,.memory-grid,.award-grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px;margin:25px auto;width:min(100%,650px);
+}
+.wish,.memory,.award{
+ background:#fff;border:1px solid var(--border);
+ border-radius:18px;padding:22px 14px;
+ box-shadow:0 7px 20px #b57e8d0d;
+}
+.wish span,.memory span,.award span{
+ font-size:29px;display:block;margin-bottom:10px;
+}
+.memory{min-height:140px;display:flex;flex-direction:column;justify-content:center}
+.award{min-height:145px}
+.award strong{font-family:'Playfair Display',serif}
+.note{
+ background:#fff8fb;border:1px dashed #d9a8b8;
+ padding:22px;border-radius:15px;margin:15px 0;
+}
+.note p{margin:0}
+.footer{font-size:11px;color:#b68b9a;margin-top:35px}
+.back{margin-top:20px}
+.heart{
+ position:fixed;bottom:-30px;pointer-events:none;
+ animation:float 5s linear forwards;z-index:30;
+}
+@keyframes float{
+ to{transform:translateY(-110vh) rotate(40deg);opacity:0}
+}
+.surprise{
+ position:fixed;inset:0;background:#704c6070;
+ display:none;align-items:center;justify-content:center;
+ padding:20px;z-index:40;
+}
+.surprise.show{display:flex}
+.surprise-box{
+ background:#fff9f4;padding:35px 25px;
+ border-radius:24px;max-width:390px;width:100%;
+ border:1px solid var(--border);text-align:center;
+ animation:appear .5s ease;
+ box-shadow:0 15px 50px #593b5030;
+}
+.secret-message{
+ display:none;background:#fff;
+ border:1px solid var(--border);border-radius:17px;
+ padding:23px;margin-top:16px;animation:appear .4s ease;
+}
+.secret-message.show{display:block}
+.scrapbook{
+ background:#fff;border:1px solid var(--border);
+ padding:30px 20px;transform:rotate(-1deg);
+ box-shadow:7px 8px 0 #eedce3;border-radius:4px;
+}
+.nav{
+ position:fixed;bottom:0;left:0;width:100%;
+ background:#fffaf7ed;backdrop-filter:blur(10px);
+ border-top:1px solid var(--border);
+ display:flex;justify-content:center;gap:12px;
+ padding:11px;z-index:10;
+}
+.nav button{
+ border:0;background:transparent;color:#9b6e80;
+ font-size:11px;padding:7px;
+}
+.nav button:hover{color:#bd6e8c}
+@media(max-width:480px){
+ .envelopes{gap:7px}
+ .env{padding:18px 4px}
+ .env strong{font-size:15px}
+ .env .icon{font-size:29px}
+ .wish-grid,.memory-grid,.award-grid{grid-template-columns:1fr 1fr}
+ .page{padding:45px 15px 90px}
+ .nav{gap:4px}
+ .nav button{font-size:10px;padding:7px 4px}
+}
+</style>
+</head>
+<body>
+
+<!-- 1. HOME -->
+<section class="page active" id="home">
+ <div class="bow">🎀</div>
+ <div class="eyebrow">A little something for my favourite people</div>
+ <h1>To My Forever<br><span class="script">School Girls ♡</span></h1>
+ <p class="hero-text">Some people enter your life and make ordinary school days feel a little more special. This little corner of the internet is dedicated to three of those people.</p>
+ <p class="script" style="font-size:25px">Latika · Vrinda · Kanishka</p>
+ <button class="btn" onclick="go('intro')">Open our little world ♡</button>
+ <div class="footer">MADE WITH LOVE · DECEMBER 2026</div>
+</section>
+
+<!-- 2. INTRO -->
+<section class="page" id="intro">
+ <div class="bow">🧸</div>
+ <div class="eyebrow">A note before you begin</div>
+ <h2>Dear girls,</h2>
+ <div class="card wrap">
+  <p>I don't think we realise how special ordinary days are until they become memories.</p>
+  <p>The school days, the conversations, the random laughs, the little moments and all the things that make our friendship ours.</p>
+  <p>I wanted to make something that you could open and remember that you are appreciated and important to me.</p>
+  <p class="script" style="font-size:25px">Three girls. Three letters. One little friendship universe.</p>
+ </div>
+ <button class="btn" onclick="go('letters')">There are letters for you →</button>
+</section>
+
+<!-- 3. LETTERS -->
+<section class="page" id="letters">
+ <div class="eyebrow">Sealed with love</div>
+ <h2>Pick your little letter 💌</h2>
+ <p>Each envelope has something different to say.</p>
+ <div class="envelopes">
+  <button class="env" onclick="go('latika')"><span class="icon">💌</span><strong>Latika</strong><small>OPEN YOUR LETTER</small></button>
+  <button class="env" onclick="go('vrinda')"><span class="icon">💌</span><strong>Vrinda</strong><small>OPEN YOUR LETTER</small></button>
+  <button class="env" onclick="go('kanishka')"><span class="icon">💌</span><strong>Kanishka</strong><small>OPEN YOUR LETTER</small></button>
+ </div>
+ <button class="btn" onclick="go('appreciation')">Continue →</button>
+</section>
+
+<!-- 4. LATIKA -->
+<section class="page" id="latika">
+ <div class="eyebrow">A letter written just for you</div>
+ <div class="wrap letter">
+  <div style="text-align:center;font-size:32px">🌷</div>
+  <h2>Dear Latika,</h2>
+  <div class="divider" style="text-align:center">♡ · ♡ · ♡</div>
+  <p>I just wanted to tell you how glad I am that you're a part of my school life. Sometimes we get so caught up in our everyday routine that we forget to tell the people around us how much they mean to us.</p>
+  <p>But today, I want you to know that you are one of those people whose presence makes school feel a little more special. I hope we collect countless more memories, laugh over the most ridiculous things and have so many stories that we'll never get tired of remembering them.</p>
+  <p>I hope this new year brings you beautiful opportunities, happiness, confidence and everything you've quietly wished for. Never doubt your worth and always remember that you deserve good things.</p>
+  <p>Thank you for being a part of my school chapter. Here's to more memories, more laughter and more unforgettable days together!</p>
+  <p class="sign">With lots of love ♡</p>
+ </div>
+ <button class="btn back" onclick="go('letters')">← Back to envelopes</button>
+</section>
+
+<!-- 5. VRINDA -->
+<section class="page" id="vrinda">
+ <div class="eyebrow">A letter written just for you</div>
+ <div class="wrap letter">
+  <div style="text-align:center;font-size:32px">🦢</div>
+  <h2>Dear Vrinda,</h2>
+  <div class="divider" style="text-align:center">♡ · ♡ · ♡</div>
+  <p>If there's one thing I want you to take away from this little letter, it's that I'm genuinely happy to have you as a part of my school journey.</p>
+  <p>Isn't it funny how school is full of ordinary little moments that eventually become the memories we want to go back to? The random conversations, the laughter, the busy days and all those moments we probably don't think twice about right now.</p>
+  <p>I hope we never run out of things to talk about, things to laugh about or reasons to make another beautiful memory together.</p>
+  <p>For this new year, I wish you endless happiness, success in everything you work for, beautiful surprises and the courage to chase every dream you have.</p>
+  <p>Here's a little reminder: you matter, your dreams matter and you deserve a year full of wonderful things.</p>
+  <p class="sign">Forever cheering for you ♡</p>
+ </div>
+ <button class="btn back" onclick="go('letters')">← Back to envelopes</button>
+</section>
+
+<!-- 6. KANISHKA -->
+<section class="page" id="kanishka">
+ <div class="eyebrow">A special little letter</div>
+ <div class="wrap letter">
+  <div style="text-align:center;font-size:32px">🎀</div>
+  <h2>Dear Kanishka,</h2>
+  <div class="divider" style="text-align:center">♡ · ♡ · ♡</div>
+  <p>Where do I even start? We've shared so many little moments, random conversations, silly laughs and memories that will always remind me of our school days. It's funny how some of the simplest moments become such lovely memories!</p>
+  <p>I know we've had our share of ups and downs, and things haven't always been perfect. I also know that sometimes I used to talk to you rudely, and I'm genuinely sorry for that. I never wanted my words to hurt you.</p>
+  <p>I still remember the little things, the fun conversations, the jokes and all those moments when we could laugh about absolutely anything. Those memories are definitely a special part of my school journey.</p>
+  <p>Even though things can change with time, I'm glad we got to experience those moments together. I hope we continue making more fun memories, sharing laughs and having those random school-day conversations.</p>
+  <p>For 2027, I wish you lots of happiness, success, exciting opportunities and countless reasons to smile. May you achieve everything you work for and have the most beautiful year ahead!</p>
+  <p class="sign">Lots of love, ♡</p>
+ </div>
+ <button class="btn back" onclick="go('letters')">← Back to envelopes</button>
+</section>
+
+<!-- 7. APPRECIATION -->
+<section class="page" id="appreciation">
+ <div class="eyebrow">A little appreciation page</div>
+ <h2>Things I wish for you girls ♡</h2>
+ <p>Because all three of you deserve beautiful things.</p>
+ <div class="wish-grid">
+  <div class="wish"><span>🌸</span>Days full of happiness</div>
+  <div class="wish"><span>🦋</span>Confidence in yourselves</div>
+  <div class="wish"><span>🎀</span>Dreams turning into reality</div>
+  <div class="wish"><span>🌷</span>People who value you</div>
+  <div class="wish"><span>✨</span>Unexpected good surprises</div>
+  <div class="wish"><span>💗</span>Memories worth keeping</div>
+ </div>
+ <div class="card wrap"><p class="script" style="font-size:26px">Never compete with another girl's light. There is room for all of us to shine.</p></div>
+ <button class="btn" onclick="go('memories')">Let's visit memory lane →</button>
+</section>
+
+<!-- 8. MEMORY LANE -->
+<section class="page" id="memories">
+ <div class="eyebrow">A trip down memory lane</div>
+ <h2>Little things, big memories 🌷</h2>
+ <p>Sometimes the smallest moments become our favourite memories.</p>
+ <div class="memory-grid">
+  <div class="memory"><span>📚</span><strong>School days</strong><p>The everyday moments we never want to forget.</p></div>
+  <div class="memory"><span>😂</span><strong>Random laughter</strong><p>Laughing at things nobody else understands.</p></div>
+  <div class="memory"><span>💬</span><strong>Endless talks</strong><p>Conversations that never seem to end.</p></div>
+  <div class="memory"><span>🎀</span><strong>Little secrets</strong><p>All the tiny things that make friendship special.</p></div>
+  <div class="memory"><span>✨</span><strong>Unexpected days</strong><p>When an ordinary day becomes unforgettable.</p></div>
+  <div class="memory"><span>💗</span><strong>Our memories</strong><p>A collection of moments worth remembering.</p></div>
+ </div>
+ <div class="note"><p class="script" style="font-size:25px">"One day, these ordinary school days will be the good old days."</p></div>
+ <button class="btn" onclick="go('openwhen')">Next little surprise →</button>
+</section>
+
+<!-- 9. OPEN WHEN -->
+<section class="page" id="openwhen">
+ <div class="eyebrow">Tiny letters for different days</div>
+ <h2>Open when... 💌</h2>
+ <p>Choose a little envelope. There's a message inside.</p>
+
+ <div class="envelopes">
+  <button class="env" onclick="reveal('sad')"><span class="icon">🌧️</span><strong>You're sad</strong><small>OPEN ME</small></button>
+  <button class="env" onclick="reveal('miss')"><span class="icon">🌷</span><strong>You miss us</strong><small>OPEN ME</small></button>
+  <button class="env" onclick="reveal('laugh')"><span class="icon">🦋</span><strong>Need a laugh</strong><small>OPEN ME</small></button>
+ </div>
+
+ <div id="sad" class="secret-message wrap">
+  <h2 class="script">A little reminder ♡</h2>
+  <p>It's okay to have difficult days. You don't have to figure everything out at once. Take your time, believe in yourself and remember that brighter days are ahead. You deserve happiness!</p>
+ </div>
+ <div id="miss" class="secret-message wrap">
+  <h2 class="script">Remember this ♡</h2>
+  <p>Think about our school days, our random conversations and all those little moments. Somewhere in all those ordinary days, we made some pretty lovely memories. Sending you a big virtual dose of love!</p>
+ </div>
+ <div id="laugh" class="secret-message wrap">
+  <h2 class="script">SMILEEEE ♡</h2>
+  <p>Reminder: you're legally required to have at least one silly moment today. Go drink some water, fix your imaginary crown and remember that you're THAT girl. 🎀</p>
+ </div>
+ <button class="btn" onclick="go('awards')">Friendship awards →</button>
+</section>
+
+<!-- 10. AWARDS -->
+<section class="page" id="awards">
+ <div class="eyebrow">The official friendship ceremony</div>
+ <h2>Friendship Awards 🏆</h2>
+ <p>Three special girls, three very special awards!</p>
+ <div class="award-grid">
+  <div class="award"><span>👑</span><strong>Latika</strong><p>The Main Character Award</p></div>
+  <div class="award"><span>🌟</span><strong>Vrinda</strong><p>The Sunshine Energy Award</p></div>
+  <div class="award"><span>🦋</span><strong>Kanishka</strong><p>The Unforgettable Memories Award</p></div>
+  <div class="award"><span>🎀</span><strong>All Three</strong><p>The Best School Memories Award</p></div>
+ </div>
+ <div class="note"><p class="script" style="font-size:25px">No competition. Everyone gets a crown here. ♡</p></div>
+ <button class="btn" onclick="go('future')">A letter from the future →</button>
+</section>
+
+<!-- 11. FUTURE LETTER -->
+<section class="page" id="future">
+ <div class="eyebrow">A message for the future</div>
+ <h2>Dear future us,</h2>
+ <div class="wrap letter">
+  <div style="text-align:center;font-size:32px">🕊️</div>
+  <p>Hey girls! If you're reading this years later, I hope life has been treating you beautifully.</p>
+  <p>I hope we're all doing things we once dreamed about. I hope we've grown into confident, happy and independent people who aren't afraid to chase what they want.</p>
+  <p>I hope you still remember our school days, the classrooms, the random talks, the laughter and all the little things that made this chapter special.</p>
+  <p>Maybe our lives look completely different now. Maybe we have new dreams, new routines and new stories. But I hope we never forget the younger versions of ourselves who shared these moments.</p>
+  <p>Wherever life takes us, I hope we always have something beautiful to remember about these days.</p>
+  <p class="sign">Love, from our 2026 selves ♡</p>
+ </div>
+ <button class="btn" onclick="go('scrapbook')">One more page →</button>
+</section>
+
+<!-- 12. SCRAPBOOK -->
+<section class="page" id="scrapbook">
+ <div class="eyebrow">A page from our little scrapbook</div>
+ <h2>Things worth remembering ♡</h2>
+ <div class="scrapbook wrap">
+  <div style="font-size:38px">🎀 🌷 🦋</div>
+  <h2 class="script" style="font-size:35px">Our little friendship universe</h2>
+  <div class="divider">♡ · ✦ · ♡</div>
+  <p>Three names.</p>
+  <p>Countless little moments.</p>
+  <p>Random laughter.</p>
+  <p>School days we'll remember.</p>
+  <p>New memories waiting to happen.</p>
+  <h2 class="script" style="font-size:32px">And a whole lot of love.</h2>
+  <div style="font-size:35px">💗 💗 💗</div>
+ </div>
+ <button class="btn" onclick="go('final')">Go to the grand finale ✨</button>
+</section>
+
+<!-- 13. GRAND FINALE -->
+<section class="page" id="final">
+ <div class="bow">🎀</div>
+ <div class="eyebrow">A little message to end with</div>
+ <h1>Here's to <span class="script">US.</span></h1>
+ <div class="card wrap">
+  <p>To Latika, Vrinda and Kanishka:</p>
+  <p>Thank you for being a part of my school story. I don't know exactly what the future holds or where life will take all of us, but I hope we always have beautiful memories to look back on.</p>
+  <p>Maybe years from now, we'll be busy with our own lives, but I hope one random conversation or one mention of school will make us smile and remember these days.</p>
+  <p>No matter how much things change, I hope we never forget this little chapter of our lives.</p>
+  <h2 class="script" style="font-size:37px">Happy New Year, girls! ♡</h2>
+  <p style="text-align:center">May 2027 be magical for each of you.</p>
+ </div>
+ <p class="script" style="font-size:26px">With love, always. ♡</p>
+ <button class="btn" onclick="celebrate()">Celebrate our friendship ✨</button>
+ <div class="footer">A LITTLE WEBSITE · A LOT OF LOVE</div>
+</section>
+
+<!-- CELEBRATION POPUP -->
+<div class="surprise" id="surprise">
+ <div class="surprise-box">
+  <div style="font-size:45px">🎀💗🎀</div>
+  <div class="eyebrow">A little surprise for you three</div>
+  <h2>One for the memories!</h2>
+  <p>To Latika, Vrinda and Kanishka — thank you for being a part of my school story. Here's to laughter, silly moments, endless conversations and beautiful memories!</p>
+  <h2 class="script" style="font-size:37px">Love you, girls! ♡</h2>
+  <p>Here's to us and all the memories yet to come. ✨</p>
+  <button class="btn" onclick="closeSurprise()">Aww, close ♡</button>
+ </div>
+</div>
+
+<!-- BOTTOM NAVIGATION -->
+<div class="nav">
+ <button onclick="go('home')">⌂ Home</button>
+ <button onclick="go('letters')">♡ Letters</button>
+ <button onclick="go('memories')">✿ Memories</button>
+ <button onclick="go('openwhen')">✉ Open When</button>
+ <button onclick="go('final')">✧ Finale</button>
+</div>
+
+<script>
+function go(id){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function reveal(id){
+ document.querySelectorAll('.secret-message').forEach(p=>{
+  p.classList.remove('show');
+ });
+ document.getElementById(id).classList.add('show');
+}
+
+function celebrate(){
+ document.getElementById('surprise').classList.add('show');
+ for(let i=0;i<75;i++){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.textContent=['♡','🎀','✦','💗','🌸','🦋'][
+   Math.floor(Math.random()*6)
+  ];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(15+Math.random()*22)+'px';
+  h.style.animationDuration=(3+Math.random()*4)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),7500);
+ }
+}
+
+function closeSurprise(){
+ document.getElementById('surprise').classList.remove('show');
+}
+</script>
+
+</body>
+</html>
